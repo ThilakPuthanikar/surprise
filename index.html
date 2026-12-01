@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Keepsake — Five Chapters of Celebration</title>
+  <meta name="description" content="An interactive editorial birthday keepsake featuring cake cutting, a 3D gift box, a physics-based Polaroid wall, and a scratch-off finale.">
+
+  <!-- Editorial & Handwritten Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-curtain-locked">
+  <!-- Subtle Paper / Film Grain Overlay (GPU-safe, pointer-transparent) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Screen-reader live announcer for interactive state changes -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!--
+    CUSTOMIZATION: Replace assets/music.mp3 with your own song!
+    If assets/music.mp3 is absent or blocked, the site automatically plays a
+    warm synthesized Web Audio API music-box melody as a seamless fallback.
+  -->
+  <audio id="bg-music" src="assets/music.mp3" loop preload="none"></audio>
+
+  <!-- Discreet Floating Audio Control -->
+  <div class="floating-controls">
+    <button
+      type="button"
+      id="audio-toggle"
+      class="audio-pill"
+      aria-label="Unmute background music"
+      aria-pressed="false"
+    >
+      <span class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span class="audio-label">Sound Off</span>
+    </button>
+  </div>
+
+  <!-- Minimal Floating Chapter Progress Indicator -->
+  <nav class="chapter-progress" aria-label="Story chapters">
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="scroll-progress-fill"></div>
+    </div>
+    <ol class="chapter-dots">
+      <li><a href="#act-1" class="chapter-dot is-active" data-act="1" aria-label="Act 1: Opening Curtain" aria-current="step"><span>I</span></a></li>
+      <li><a href="#act-2" class="chapter-dot" data-act="2" aria-label="Act 2: Cut the Cake"><span>II</span></a></li>
+      <li><a href="#act-3" class="chapter-dot" data-act="3" aria-label="Act 3: The Gift Box"><span>III</span></a></li>
+      <li><a href="#act-4" class="chapter-dot" data-act="4" aria-label="Act 4: Memory Wall"><span>IV</span></a></li>
+      <li><a href="#act-5" class="chapter-dot" data-act="5" aria-label="Act 5: Final Keepsake"><span>V</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- =====================================================================
+       ACT 1: THE OPENING CURTAIN (Audio Unlock & Intro)
+       ===================================================================== -->
+  <header id="act-1" class="act act-curtain">
+    <!-- Decorative Opening Curtain Panel that lifts when celebration begins -->
+    <div class="curtain-veil" id="curtain-veil" aria-hidden="true"></div>
+
+    <div class="curtain-inner">
+      <p class="eyebrow kinetic-line">Edition No. 01 &mdash; A Quiet Celebration</p>
+
+      <!-- CUSTOMIZATION: Update the recipient name or title below -->
+      <h1 class="hero-title">
+        <span class="title-line"><span class="kinetic-word">Another Year</span></span>
+        <span class="title-line"><span class="kinetic-word"><em>of Light</em> &amp; Wonder</span></span>
+      </h1>
+
+      <p class="hero-subtitle kinetic-line">
+        A small collection of moments, wishes, and keepsakes crafted just for your birthday.
+        Turn up your sound and take your time through each chapter.
+      </p>
+
+      <div class="curtain-actions kinetic-line">
+        <button type="button" id="begin-btn" class="btn-magnetic btn-primary">
+          <span class="btn-magnetic-inner">
+            <span class="btn-text">Begin the Celebration</span>
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-text">Scroll to unfold</span>
+        <span class="scroll-cue-line"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-journey">
+    <!-- ===================================================================
+         ACT 2: INTERACTIVE CAKE CUTTING & AUDIO EXPERIENCE
+         =================================================================== -->
+    <section id="act-2" class="act act-cake" aria-labelledby="act-2-title">
+      <div class="section-shell">
+        <div class="section-header">
+          <p class="eyebrow">Act II &mdash; The First Wish</p>
+          <h2 id="act-2-title" class="section-title">Make a quiet wish before the first slice</h2>
+          <p class="section-lead">
+            Tap the button below—or pull the blade downward across the frosting—to slice the cake,
+            blow out the beeswax candles, and release the first toast.
+          </p>
+        </div>
+
+        <div class="cake-stage" id="cake-stage">
+          <!-- Tactile Minimalist Editorial Cake (SVG) -->
+          <div class="cake-wrapper" id="cake-wrapper">
+            <svg
+              class="cake-svg"
+              viewBox="0 0 460 400"
+              role="img"
+              aria-label="Minimalist two-tier cream birthday cake with three lit candles and a sleek cake knife"
+            >
+              <defs>
+                <!-- Soft alabaster ceramic stand gradient -->
+                <linearGradient id="standGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#DDD5CA"/>
+                  <stop offset="50%" stop-color="#F6F3ED"/>
+                  <stop offset="100%" stop-color="#D4C9BC"/>
+                </linearGradient>
+                <!-- Warm vanilla sponge interior -->
+                <linearGradient id="spongeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E7C89C"/>
+                  <stop offset="100%" stop-color="#D4AE7A"/>
+                </linearGradient>
+                <!-- Whipped cream frosting -->
+                <linearGradient id="creamGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF9"/>
+                  <stop offset="100%" stop-color="#EFE8DD"/>
+                </linearGradient>
+                <!-- Brushed champagne knife blade -->
+                <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F7F5F0"/>
+                  <stop offset="55%" stop-color="#D4CBC0"/>
+                  <stop offset="100%" stop-color="#A89F94"/>
+                </linearGradient>
+                <!-- Soft candle wax -->
+                <linearGradient id="waxGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#F4EDE3"/>
+                  <stop offset="60%" stop-color="#FFFDF9"/>
+                  <stop offset="100%" stop-color="#DFD3C3"/>
+                </linearGradient>
+                <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1C1B1A" flood-opacity="0.12"/>
+                </filter>
+              </defs>
+
+              <!-- Ground shadow -->
+              <ellipse cx="230" cy="364" rx="145" ry="14" fill="rgba(28, 27, 26, 0.08)"/>
+
+              <!-- Ceramic Pedestal Stand -->
+              <g class="cake-stand">
+                <path d="M168 358 L292 358 Q262 350 250 322 L210 322 Q198 350 168 358 Z" fill="url(#standGrad)"/>
+                <ellipse cx="230" cy="318" rx="158" ry="18" fill="#EAE3D8" stroke="#D5CBBF" stroke-width="1"/>
+                <ellipse cx="230" cy="314" rx="154" ry="15" fill="url(#standGrad)"/>
+              </g>
+
+              <!-- State 0: Intact Seamless Cake (visible before cutting) -->
+              <g id="cake-seamless" filter="url(#softShadow)">
+                <!-- Bottom Tier -->
+                <path d="M106 238 L106 304 Q230 324 354 304 L354 238 Z" fill="url(#creamGrad)"/>
+                <path d="M106 296 Q230 316 354 296 L354 301 Q230 321 106 301 Z" fill="#C89F65" opacity="0.85"/>
+                <ellipse cx="230" cy="238" rx="124" ry="16" fill="#FAF6EE" stroke="#E5DDD0" stroke-width="1"/>
+
+                <!-- Top Tier -->
+                <path d="M142 164 L142 230 Q230 246 318 230 L318 164 Z" fill="url(#creamGrad)"/>
+                <!-- Organic frosting drips -->
+                <path d="M142 168 Q154 196 164 176 Q178 205 190 174 Q205 194 218 176 Q234 202 250 175 Q268 196 282 174 Q298 198 318 168 L318 164 L142 164 Z" fill="#FFFDF9"/>
+                <ellipse cx="230" cy="164" rx="88" ry="13" fill="#FFFDF9" stroke="#EAE2D6" stroke-width="1"/>
+              </g>
+
+              <!-- State 1a: Cutaway Main Cake (hidden until slice begins) -->
+              <g id="cake-cut-main" opacity="0" filter="url(#softShadow)">
+                <!-- Bottom Tier Main Body (left & back around to notch) -->
+                <path d="M106 238 L106 304 Q158 316 208 319 L208 254 L230 238 L343 245 L343 310 Q349 308 354 304 L354 238 Z" fill="url(#creamGrad)"/>
+                <!-- Bottom Tier Gold Trim (left & far-right segments) -->
+                <path d="M106 296 Q158 308 208 311 L208 316 Q158 313 106 301 Z" fill="#C89F65" opacity="0.85"/>
+                <path d="M343 302 Q349 300 354 296 L354 301 Q349 305 343 307 Z" fill="#C89F65" opacity="0.85"/>
+                <!-- Bottom Tier Top Surface minus wedge -->
+                <path d="M106 238 A124 16 0 1 1 343 245 L230 238 L208 254 A124 16 0 0 1 106 238 Z" fill="#FAF6EE" stroke="#E5DDD0" stroke-width="1"/>
+                <!-- Bottom Tier Cut Notch Sponge Walls -->
+                <polygon points="230,238 343,245 343,310 230,304" fill="url(#spongeGrad)"/>
+                <line x1="230" y1="272" x2="343" y2="278" stroke="#FFFDF9" stroke-width="5"/>
+                <polygon points="230,238 208,254 208,319 230,304" fill="#CFA670"/>
+                <line x1="230" y1="272" x2="208" y2="287" stroke="#F5EFE6" stroke-width="5"/>
+
+                <!-- Top Tier Main Body -->
+                <path d="M142 164 L142 230 Q178 239 215 242 L215 177 L230 164 L310 169 L310 235 Q314 233 318 230 L318 164 Z" fill="url(#creamGrad)"/>
+                <!-- Top Tier Drips (left side) -->
+                <path d="M142 168 Q154 196 164 176 Q178 205 190 174 Q202 192 215 177 L215 164 L142 164 Z" fill="#FFFDF9"/>
+                <!-- Top Tier Top Surface minus wedge -->
+                <path d="M142 164 A88 13 0 1 1 310 169 L230 164 L215 177 A88 13 0 0 1 142 164 Z" fill="#FFFDF9" stroke="#EAE2D6" stroke-width="1"/>
+                <!-- Top Tier Cut Notch Sponge Walls -->
+                <polygon points="230,164 310,169 310,235 230,230" fill="url(#spongeGrad)"/>
+                <line x1="230" y1="197" x2="310" y2="202" stroke="#FFFDF9" stroke-width="4.5"/>
+                <polygon points="230,164 215,177 215,242 230,230" fill="#CFA670"/>
+                <line x1="230" y1="197" x2="215" y2="210" stroke="#F5EFE6" stroke-width="4.5"/>
+              </g>
+
+              <!-- State 1b: Separable Cake Slice Wedge (hidden until cut, then slides out) -->
+              <g id="cake-slice" opacity="0" filter="url(#softShadow)">
+                <!-- Lower tier wedge -->
+                <path d="M208 254 A124 16 0 0 0 343 245 L343 310 A124 16 0 0 1 208 319 Z" fill="url(#creamGrad)"/>
+                <path d="M208 311 A124 16 0 0 0 343 302 L343 307 A124 16 0 0 1 208 316 Z" fill="#C89F65" opacity="0.85"/>
+                <path d="M230 238 L208 254 A124 16 0 0 0 343 245 Z" fill="#FAF6EE" stroke="#E5DDD0" stroke-width="0.8"/>
+                <polygon points="230,238 208,254 208,319 230,304" fill="url(#spongeGrad)"/>
+                <line x1="230" y1="272" x2="208" y2="287" stroke="#FFFDF9" stroke-width="5"/>
+
+                <!-- Upper tier wedge -->
+                <path d="M215 177 A88 13 0 0 0 310 169 L310 235 A88 13 0 0 1 215 242 Z" fill="url(#creamGrad)"/>
+                <path d="M215 177 Q234 198 250 175 Q268 196 282 174 Q296 192 310 172 L310 169 A88 13 0 0 1 215 177 Z" fill="#FFFDF9"/>
+                <path d="M230 164 L215 177 A88 13 0 0 0 310 169 Z" fill="#FFFDF9" stroke="#EAE2D6" stroke-width="0.8"/>
+                <polygon points="230,164 215,177 215,242 230,230" fill="url(#spongeGrad)"/>
+                <line x1="230" y1="197" x2="215" y2="210" stroke="#FFFDF9" stroke-width="4.5"/>
+              </g>
+
+              <!-- Three Beeswax Candles (positioned cleanly on main cake top) -->
+              <g class="candles-group" id="candles-group">
+                <!-- Left Candle -->
+                <g class="candle" transform="translate(178, 108)">
+                  <rect x="-5" y="14" width="10" height="44" rx="3" fill="url(#waxGrad)"/>
+                  <line x1="0" y1="8" x2="0" y2="14" stroke="#3D3833" stroke-width="1.5"/>
+                  <g class="flame-group">
+                    <ellipse class="flame-halo" cx="0" cy="0" rx="11" ry="15" fill="rgba(200, 159, 101, 0.25)"/>
+                    <path class="flame-outer" d="M0 -13 C6 -5, 6 4, 0 8 C-6 4, -6 -5, 0 -13 Z" fill="#D99B4E"/>
+                    <path class="flame-inner" d="M0 -7 C3 -2, 3 4, 0 6 C-3 4, -3 -2, 0 -7 Z" fill="#FFF4D6"/>
+                  </g>
+                  <!-- Wispy smoke (hidden until extinguished) -->
+                  <g class="smoke-group">
+                    <path class="smoke-wisp" d="M0 10 Q-6 -4 2 -18 Q8 -30 -2 -44" fill="none" stroke="#9E968D" stroke-width="2" stroke-linecap="round"/>
+                    <path class="smoke-wisp smoke-wisp-2" d="M1 10 Q7 -6 -3 -22 Q-7 -34 3 -48" fill="none" stroke="#B8B0A7" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- Center Candle -->
+                <g class="candle" transform="translate(222, 95)">
+                  <rect x="-5.5" y="14" width="11" height="52" rx="3" fill="url(#waxGrad)"/>
+                  <line x1="0" y1="8" x2="0" y2="14" stroke="#3D3833" stroke-width="1.5"/>
+                  <g class="flame-group">
+                    <ellipse class="flame-halo" cx="0" cy="0" rx="12" ry="16" fill="rgba(200, 159, 101, 0.28)"/>
+                    <path class="flame-outer" d="M0 -14 C6.5 -5, 6.5 4, 0 8 C-6.5 4, -6.5 -5, 0 -14 Z" fill="#D99B4E"/>
+                    <path class="flame-inner" d="M0 -8 C3 -2, 3 4, 0 6 C-3 4, -3 -2, 0 -8 Z" fill="#FFF4D6"/>
+                  </g>
+                  <g class="smoke-group">
+                    <path class="smoke-wisp" d="M0 10 Q7 -5 -2 -20 Q-8 -34 2 -48" fill="none" stroke="#9E968D" stroke-width="2" stroke-linecap="round"/>
+                    <path class="smoke-wisp smoke-wisp-2" d="M-1 10 Q-7 -8 3 -24 Q7 -36 -2 -52" fill="none" stroke="#B8B0A7" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- Right Candle (set slightly back on main cake ellipse) -->
+                <g class="candle" transform="translate(264, 103)">
+                  <rect x="-5" y="14" width="10" height="42" rx="3" fill="url(#waxGrad)"/>
+                  <line x1="0" y1="8" x2="0" y2="14" stroke="#3D3833" stroke-width="1.5"/>
+                  <g class="flame-group">
+                    <ellipse class="flame-halo" cx="0" cy="0" rx="11" ry="15" fill="rgba(200, 159, 101, 0.25)"/>
+                    <path class="flame-outer" d="M0 -13 C6 -5, 6 4, 0 8 C-6 4, -6 -5, 0 -13 Z" fill="#D99B4E"/>
+                    <path class="flame-inner" d="M0 -7 C3 -2, 3 4, 0 6 C-3 4, -3 -2, 0 -7 Z" fill="#FFF4D6"/>
+                  </g>
+                  <g class="smoke-group">
+                    <path class="smoke-wisp" d="M0 10 Q-5 -5 3 -19 Q7 -31 -1 -45" fill="none" stroke="#9E968D" stroke-width="2" stroke-linecap="round"/>
+                    <path class="smoke-wisp smoke-wisp-2" d="M1 10 Q6 -7 -2 -21 Q-6 -33 2 -47" fill="none" stroke="#B8B0A7" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Sleek Champagne & Walnut Cake Knife -->
+              <g id="cake-knife" class="cake-knife" transform="translate(296, 42) rotate(-26)">
+                <!-- Blade -->
+                <path d="M0 0 L12 86 C12 94, 4 98, -2 92 L-6 0 Z" fill="url(#bladeGrad)" stroke="#C5BBB0" stroke-width="0.6"/>
+                <!-- Bolster -->
+                <rect x="-7" y="-8" width="10" height="9" rx="2" fill="#C89F65"/>
+                <!-- Walnut Handle -->
+                <rect x="-6.5" y="-56" width="9" height="48" rx="4.5" fill="#4A382B"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="cake-controls">
+            <button type="button" id="cut-cake-btn" class="btn-primary">
+              <span>Cut the Cake</span>
+            </button>
+            <p class="cake-status" id="cake-status" role="status">
+              Candles are lit &mdash; ready whenever you are.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 3: 3D INTERACTIVE GIFT BOX WITH FLOATING PHOTO LAUNCH
+         =================================================================== -->
+    <section id="act-3" class="act act-gift" aria-labelledby="act-3-title">
+      <div class="section-shell">
+        <div class="section-header">
+          <p class="eyebrow">Act III &mdash; The Keepsake Parcel</p>
+          <h2 id="act-3-title" class="section-title">Unwrap what we saved inside</h2>
+          <p class="section-lead">
+            Drag gently to inspect the parcel in 3D, then click or tap the box to untie the ribbon
+            and release the floating memories inside.
+          </p>
+        </div>
+
+        <div class="gift-stage" id="gift-stage">
+          <!-- Floating Photos Burst Container (populated by script.js) -->
+          <div class="floating-photos-layer" id="floating-photos-layer" aria-label="Launched memory photos"></div>
+
+          <!-- True 3D CSS Preserve-3D Gift Box -->
+          <div class="gift-scene" id="gift-scene">
+            <div class="gift-box-3d" id="gift-box-3d" role="button" tabindex="0" aria-label="3D Birthday Gift Box. Drag to rotate, or press Enter or click to unwrap.">
+              <!-- Warm Golden Inner Glow (visible on open) -->
+              <div class="gift-inner-glow" aria-hidden="true"></div>
+
+              <!-- Box Base: 5 outer faces + inner lining walls & floor -->
+              <div class="box-face box-front"><span class="ribbon-v" aria-hidden="true"></span></div>
+              <div class="box-face box-back"><span class="ribbon-v" aria-hidden="true"></span></div>
+              <div class="box-face box-left"><span class="ribbon-h" aria-hidden="true"></span></div>
+              <div class="box-face box-right"><span class="ribbon-h" aria-hidden="true"></span></div>
+              <div class="box-face box-bottom"></div>
+              <div class="box-face box-interior"></div>
+              <div class="box-lining lining-front" aria-hidden="true"></div>
+              <div class="box-lining lining-back" aria-hidden="true"></div>
+              <div class="box-lining lining-left" aria-hidden="true"></div>
+              <div class="box-lining lining-right" aria-hidden="true"></div>
+
+              <!-- Separate Liftable 3D Lid -->
+              <div class="gift-lid-3d" id="gift-lid-3d">
+                <div class="lid-face lid-top">
+                  <span class="ribbon-cross-v" aria-hidden="true"></span>
+                  <span class="ribbon-cross-h" aria-hidden="true"></span>
+                  <!-- Sculpted Ribbon Bow -->
+                  <div class="gift-bow" id="gift-bow" aria-hidden="true">
+                    <span class="bow-loop bow-loop-l"></span>
+                    <span class="bow-loop bow-loop-r"></span>
+                    <span class="bow-knot"></span>
+                    <span class="bow-tail bow-tail-l"></span>
+                    <span class="bow-tail bow-tail-r"></span>
+                  </div>
+                </div>
+                <div class="lid-face lid-front"><span class="ribbon-v" aria-hidden="true"></span></div>
+                <div class="lid-face lid-back"><span class="ribbon-v" aria-hidden="true"></span></div>
+                <div class="lid-face lid-left"><span class="ribbon-h" aria-hidden="true"></span></div>
+                <div class="lid-face lid-right"><span class="ribbon-h" aria-hidden="true"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gift-controls">
+            <button type="button" id="open-gift-btn" class="btn-secondary">
+              Open the Gift Box
+            </button>
+            <p class="gift-hint" id="gift-hint">
+              Drag horizontally to turn &bull; Click box to unwrap
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 4: PHYSICS-BASED POLAROID MEMORY WALL
+         =================================================================== -->
+    <section id="act-4" class="act act-wall" aria-labelledby="act-4-title">
+      <div class="section-shell wall-shell">
+        <div class="section-header">
+          <p class="eyebrow">Act IV &mdash; Collected Moments</p>
+          <h2 id="act-4-title" class="section-title">Rearrange &amp; read the notes behind each frame</h2>
+          <p class="section-lead">
+            Grab and toss any Polaroid across the linen board—feel the weight and tilt as it glides.
+            Tap or click any print to flip it over and read the handwritten note on the back.
+          </p>
+        </div>
+
+        <!-- Tactile Linen / Cork Memory Board -->
+        <div class="memory-board" id="memory-board" aria-label="Interactive Polaroid Memory Wall">
+          <div class="board-tack tack-tl" aria-hidden="true"></div>
+          <div class="board-tack tack-tr" aria-hidden="true"></div>
+          <div class="board-tack tack-bl" aria-hidden="true"></div>
+          <div class="board-tack tack-br" aria-hidden="true"></div>
+          <!-- Polaroid cards are injected cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 5: SCRATCH-OFF SURPRISE FINALE
+         =================================================================== -->
+    <section id="act-5" class="act act-finale" aria-labelledby="act-5-title">
+      <div class="section-shell finale-shell">
+        <div class="section-header">
+          <p class="eyebrow">Act V &mdash; The Final Keepsake</p>
+          <h2 id="act-5-title" class="section-title">One last message beneath the gold foil</h2>
+          <p class="section-lead">
+            Brush away the champagne foil across the invitation card below to reveal the final wish.
+          </p>
+        </div>
+
+        <div class="invitation-frame">
+          <div class="invitation-card" id="invitation-card">
+            <div class="invitation-border" aria-hidden="true"></div>
+
+            <!-- Revealed Editorial Message Underneath Canvas -->
+            <div class="invitation-reveal">
+              <div class="wax-crest" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="18" stroke="#C89F65" stroke-width="1"/>
+                  <path d="M20 9 L22.5 17.5 L31 20 L22.5 22.5 L20 31 L17.5 22.5 L9 20 L17.5 17.5 Z" fill="#C89F65"/>
+                </svg>
+              </div>
+              <p class="reveal-kicker">With Warmest Wishes</p>
+              <!-- EXACT REQUIRED MESSAGE -->
+              <p class="reveal-message">Happy birthday once again</p>
+              <p class="reveal-signoff">May the year ahead be gentle, luminous, and unforgettable.</p>
+            </div>
+
+            <!-- Brushed Matte Gold Scratch-Off Canvas Overlay -->
+            <canvas
+              id="scratch-canvas"
+              class="scratch-canvas"
+              aria-label="Brushed gold scratch-off foil covering the final birthday message"
+            ></canvas>
+          </div>
+
+          <div class="finale-meta">
+            <div class="scratch-meter" aria-live="polite">
+              <span id="scratch-progress-label">Foil cleared: 0%</span>
+              <button type="button" id="reveal-foil-btn" class="btn-link">
+                Reveal without scratching
+              </button>
+            </div>
+
+            <div class="replay-wrap" id="replay-wrap" hidden>
+              <button type="button" id="replay-btn" class="btn-primary">
+                Replay Journey
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted with care &bull; A Birthday Keepsake</p>
+  </footer>
+
+  <!-- =====================================================================
+       NATIVE LIGHTBOX DIALOG (Act 3 Floating Photo Inspection)
+       Follows modern-web-guidance: native <dialog>, closedby="any", top-layer
+       ===================================================================== -->
+  <dialog id="photo-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-card">
+      <form method="dialog" class="lightbox-header">
+        <span class="eyebrow" id="lightbox-date">Memory</span>
+        <button type="submit" value="close" class="lightbox-close" aria-label="Close photo preview" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption>
+          <h1 id="lightbox-title" class="lightbox-title"></h1>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <!-- Allowed CDN Scripts: GSAP 3 + ScrollTrigger + Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
