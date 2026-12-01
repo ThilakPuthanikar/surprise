@@ -1,43 +1,67 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Workflow for deploying this static birthday website to GitHub Pages
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Runs on pushes to main (ignoring documentation-only updates)
   push:
     branches: ["main"]
+    paths-ignore:
+      - "README.md"
+      - "*.md"
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Allows manual deployment from the GitHub Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Minimal token permissions required for GitHub Pages OIDC deployment
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Queue at most one pending deployment; never cancel an active deployment mid-flight
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Validate static site files
+        run: |
+          for file in index.html style.css script.js; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required site file: $file" >&2
+              exit 1
+            fi
+          done
+          node --check script.js
+
+      - name: Stage static site artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html style.css script.js _site/
+          if [ -d assets ]; then cp -r assets _site/; fi
+          if [ -d images ]; then cp -r images _site/; fi
+          touch _site/.nojekyll
+
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
-          path: '.'
+          path: "_site"
+          include-hidden-files: true
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
