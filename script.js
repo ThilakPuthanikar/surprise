@@ -13,92 +13,105 @@
 
 const GIFT_PHOTOS = [
   {
-    src: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80',
-    title: 'Golden Hour Toast',
-    date: 'Chapter I',
-    caption: 'To warm evenings, unhurried conversations, and laughter that lingers long after midnight.'
+    src: 'images/1.jpeg',
+    focalPoint: 'center 26%',
+    title: 'By the Beach',
+    date: 'Coastal Evening',
+    caption: 'Quiet grace in the seashell chair—here is to more coastal evenings, warm breezes, and calm horizons.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    title: 'Coastline Morning',
-    date: 'Summer Memory',
-    caption: 'Salt air, quiet horizons, and the kind of peace you carry with you everywhere you go.'
+    src: 'images/2.jpeg',
+    focalPoint: 'center 18%',
+    title: 'Crimson & Sunshine',
+    date: 'Bright Afternoon',
+    caption: 'Sunlight, green lawns, and a smile that lights up the whole afternoon effortlessly.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
-    title: 'Sunday Espresso',
-    date: 'Little Rituals',
-    caption: 'Slow mornings at the corner table, trading stories before the city even wakes up.'
+    src: 'images/3.jpeg',
+    focalPoint: 'center 22%',
+    title: 'Bougainvillea Pause',
+    date: 'Afternoon Stroll',
+    caption: 'Stopping along the way to admire bright pink blooms—always noticing the little beauty around you.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
-    title: 'Wildflower Table',
-    date: 'Springtime',
-    caption: 'Fresh stems on linen, shared plates, and celebrating every small milestone together.'
+    src: 'images/4.jpeg',
+    focalPoint: 'center 24%',
+    title: 'Evening Elegance',
+    date: 'Special Night',
+    caption: 'Warm golden sconces, a bouquet of roses waiting at your feet, and a night worth remembering.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=80',
-    title: 'First Light Ridge',
-    date: 'Weekend Escape',
-    caption: 'Chasing sunrise above the valley and realizing the best chapters are still ahead.'
+    src: 'images/5.jpeg',
+    focalPoint: 'center 16%',
+    title: 'Under Fair Lights',
+    date: 'Evening Fair',
+    caption: 'Wandering beneath glowing pavilion lights with an easy laugh and nowhere we had to rush to.'
   },
   {
-    src: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=80',
-    title: 'Candlelit Encore',
-    date: 'Tonight',
-    caption: 'Here is to another radiant year of curiosity, warmth, and unforgettable moments.'
+    src: 'images/6.jpeg',
+    focalPoint: 'center 20%',
+    title: 'Magenta & Pages',
+    date: 'Quiet Chapter',
+    caption: 'A quiet moment lost in a good book—may your new year hold plenty of peaceful chapters just like this.'
   }
 ];
 
 const POLAROID_MEMORIES = [
   {
-    src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80',
-    title: 'Late Afternoon Walk',
-    date: 'May 14',
-    note: 'Still my favorite afternoon—walking with nowhere to be and laughing until our cheeks hurt.',
-    signature: '— With love'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
-    title: 'Around the Table',
-    date: 'June 02',
-    note: 'You always turn an ordinary dinner into everyone’s favorite memory of the month.',
-    signature: '— Always grateful'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80',
-    title: 'Sweetest Tradition',
-    date: 'August 19',
-    note: 'May this year bring you as much kindness and joy as you effortlessly give to everyone around you.',
-    signature: '— Cheers to you'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80',
-    title: 'Blue Lake Drift',
-    date: 'September 08',
-    note: 'Remember how calm the water was? Keep that exact stillness in your pocket all year long.',
-    signature: '— For the road'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=700&q=80',
-    title: 'Spark & Song',
-    date: 'October 21',
-    note: 'No matter how busy life gets, we will always find a reason to raise a glass together.',
-    signature: '— Happy Birthday'
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80',
-    title: 'Morning Blooms',
-    date: 'November 11',
-    note: 'Wishing you bold adventures, gentle mornings, and every dream landing right on time.',
+    src: 'images/7.jpeg',
+    focalPoint: 'center 28%',
+    title: 'Temple Terrace',
+    date: 'Sunny Morning',
+    note: 'Standing barefoot in the morning sun under soaring white towers—such a peaceful memory.',
     signature: '— Warmest wishes'
   },
   {
-    src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
-    title: 'Confetti & Calm',
-    date: 'Today',
-    note: 'Another trip around the sun, and you somehow make every year brighter than the last.',
-    signature: '— Forever cheering'
+    src: 'images/8.jpeg',
+    focalPoint: 'center 22%',
+    title: 'Emerald Canopy',
+    date: 'Garden Walk',
+    note: 'A quiet walk beneath arching green trees in teal and gold—graceful in every step.',
+    signature: '— Always cheering'
+  },
+  {
+    src: 'images/9.jpeg',
+    focalPoint: 'center 20%',
+    title: 'After the Rain',
+    date: 'Monsoon Porch',
+    note: 'Fresh rain, bright green leaves, and that calm, effortless smile that makes any grey day brighter.',
+    signature: '— Cheers to you'
+  },
+  {
+    src: 'images/10.jpeg',
+    focalPoint: 'center 22%',
+    title: 'Waterfall Mist',
+    date: 'Hillside Escape',
+    note: 'Roaring cascades, cool water, and pure joy—keep chasing adventures that feel this alive.',
+    signature: '— For the road'
+  },
+  {
+    src: 'images/11.jpeg',
+    focalPoint: 'center 24%',
+    title: 'Golden Hour Laughs',
+    date: 'Hilltop Sunset',
+    note: 'Sitting on warm rocks under a clear blue sky, laughing too hard to look straight at the camera.',
+    signature: '— Favorite candid'
+  },
+  {
+    src: 'images/12.jpeg',
+    focalPoint: 'center 22%',
+    title: 'River Bridge',
+    date: 'Rainy Drive',
+    note: 'Over the rushing monsoon river with cool mist in the air—may life always carry you gently forward.',
+    signature: '— With love'
+  },
+  {
+    src: 'images/13.jpeg',
+    focalPoint: 'center 20%',
+    title: 'Silk & Gold',
+    date: 'Festive Day',
+    note: 'Pink silk, golden borders, and timeless warmth—wishing you another radiant year ahead.',
+    signature: '— Happy Birthday'
   }
 ];
 
@@ -926,6 +939,7 @@ function initGiftBox(audioEngine) {
       img.src = photo.src;
       img.alt = photo.title;
       img.loading = 'lazy';
+      if (photo.focalPoint) img.style.objectPosition = photo.focalPoint;
       attachImageFallback(img);
 
       const tag = document.createElement('span');
@@ -1069,6 +1083,7 @@ function initPolaroidWall(audioEngine) {
     img.src = item.src;
     img.alt = item.title;
     img.loading = 'lazy';
+    if (item.focalPoint) img.style.objectPosition = item.focalPoint;
     attachImageFallback(img);
 
     const caption = document.createElement('div');
@@ -1323,6 +1338,7 @@ function attachPolaroidPhysics(c, board, audioEngine, nextZ) {
 
 function initScratchFinale(audioEngine) {
   const card = document.getElementById('invitation-card');
+  const bgImg = card?.querySelector('.invitation-bg');
   const canvas = document.getElementById('scratch-canvas');
   const progressLabel = document.getElementById('scratch-progress-label');
   const revealBtn = document.getElementById('reveal-foil-btn');
@@ -1330,6 +1346,7 @@ function initScratchFinale(audioEngine) {
   const replayBtn = document.getElementById('replay-btn');
 
   if (!card || !canvas) return;
+  if (bgImg) attachImageFallback(bgImg);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return;
 
